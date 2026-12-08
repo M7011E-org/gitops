@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: users
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - {{ .Values.domain }}
+      # Reuses the frontend's cert (same host); no cert-manager annotation, or both Ingresses would manage it
+      secretName: frontend-tls
+  rules:
+    - host: {{ .Values.domain }}
+      http:
+        paths:
+          # Longer prefix wins over the frontend's "/" on the same host
+          - path: /api/users
+            pathType: Prefix
+            backend:
+              service:
+                name: users
+                port:
+                  number: 80

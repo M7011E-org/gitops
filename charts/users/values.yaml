@@ -1,0 +1,19 @@
+replicas: 1
+
+image:
+  repository: ghcr.io/m7011e-org/kubechess-users
+  tag: "latest"
+
+domain: group-11-m7011e-ltu.se
+
+# Secret with MONGO_URI and AMQP_URL keys, created by hand (not in git):
+# kubectl -n chess create secret generic users-secrets \
+#   --from-literal=MONGO_URI='mongodb://...' --from-literal=AMQP_URL='amqp://...'
+secretName: users-secrets
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi
