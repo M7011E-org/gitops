@@ -2,7 +2,7 @@ replicas: 1
 
 image:
   repository: ghcr.io/m7011e-org/kubechess-frontend
-  tag: "b6e0954ed756d7257f6bc89a39e39531871cf900"
+  tag: "54dfd3858e9e77cb7c319c30ee6e6f8869628841"
 
 
 domain: group-11-m7011e-ltu.se
